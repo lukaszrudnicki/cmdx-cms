@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMDX CMS - Local Astro Content Manager</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1>🚀 CMDX CMS</h1>
+        <div class="header-actions">
+          <button id="newFileBtn" class="btn btn-primary">+ Nowy plik</button>
+          <button id="newFolderBtn" class="btn btn-secondary">+ Nowy folder</button>
+          <button id="saveBtn" class="btn btn-success" disabled>💾 Zapisz (Ctrl+S)</button>
+          <div class="status-indicator">
+            <span class="status-dot"></span>
+            <span id="statusText">Gotowy</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-container">
+      <!-- Sidebar - File Explorer -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>📁 Pliki</h2>
+          <button id="refreshBtn" class="btn-icon" title="Odśwież">🔄</button>
+        </div>
+        <div id="fileTree" class="file-tree">
+          <div class="loading">Ładowanie...</div>
+        </div>
+      </aside>
+
+      <!-- Main Editor Area -->
+      <main class="editor-container">
+        <div class="editor-tabs">
+          <div class="tab active" data-tab="edit">✏️ Edycja</div>
+          <div class="tab" data-tab="preview">👁️ Podgląd</div>
+        </div>
+
+        <div class="editor-content">
+          <!-- No file selected state -->
+          <div id="noFileSelected" class="empty-state">
+            <div class="empty-state-content">
+              <h2>Witaj w CMDX CMS! 👋</h2>
+              <p>Wybierz plik z lewego panelu lub utwórz nowy.</p>
+              <button class="btn btn-primary" id="createFirstFile">Utwórz pierwszy plik</button>
+            </div>
+          </div>
+
+          <!-- Editor view -->
+          <div id="editorView" class="editor-view" style="display: none;">
+            <div class="file-info">
+              <span id="currentFileName" class="file-name"></span>
+              <button id="deleteFileBtn" class="btn btn-danger btn-sm">🗑️ Usuń</button>
+            </div>
+
+            <!-- Frontmatter Editor -->
+            <div class="frontmatter-section">
+              <h3>⚙️ Metadane (Frontmatter)</h3>
+              <div id="frontmatterEditor" class="frontmatter-editor">
+                <!-- Dynamically populated -->
+              </div>
+              <button id="addFrontmatterBtn" class="btn btn-sm">+ Dodaj pole</button>
+            </div>
+
+            <!-- Content Editor -->
+            <div class="content-section">
+              <h3>📝 Treść MDX</h3>
+              <textarea id="contentEditor" class="content-editor" placeholder="Zacznij pisać w Markdown/MDX..."></textarea>
+            </div>
+          </div>
+
+          <!-- Preview view -->
+          <div id="previewView" class="preview-view" style="display: none;">
+            <div class="preview-container">
+              <div id="previewContent" class="preview-content">
+                <p class="text-muted">Podgląd treści pojawi się tutaj...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Sidebar - Media Library -->
+      <aside class="media-sidebar">
+        <div class="media-header">
+          <h2>🖼️ Media</h2>
+          <label for="uploadInput" class="btn btn-sm btn-primary">
+            + Upload
+            <input type="file" id="uploadInput" accept="image/*" multiple style="display: none;">
+          </label>
+        </div>
+
+        <div id="dropZone" class="drop-zone">
+          <p>Przeciągnij obrazy tutaj</p>
+          <p class="text-sm">lub kliknij "Upload" powyżej</p>
+        </div>
+
+        <div id="mediaGrid" class="media-grid">
+          <div class="loading">Ładowanie mediów...</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div id="newFileModal" class="modal">
+    <div class="modal-content">
+      <h2>Nowy plik</h2>
+      <form id="newFileForm">
+        <label>
+          Nazwa pliku:
+          <input type="text" id="newFileName" placeholder="np. moj-wpis.mdx" required>
+        </label>
+        <label>
+          Folder:
+          <input type="text" id="newFilePath" placeholder="np. src/content/blog" required>
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Utwórz</button>
+          <button type="button" class="btn btn-secondary close-modal">Anuluj</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="newFolderModal" class="modal">
+    <div class="modal-content">
+      <h2>Nowy folder</h2>
+      <form id="newFolderForm">
+        <label>
+          Ścieżka folderu:
+          <input type="text" id="newFolderPath" placeholder="np. src/content/blog" required>
+        </label>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">Utwórz</button>
+          <button type="button" class="btn btn-secondary close-modal">Anuluj</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/app.js"></script>
+  <script src="/js/fileManager.js"></script>
+  <script src="/js/mdxEditor.js"></script>
+  <script src="/js/mediaLibrary.js"></script>
+</body>
+</html>
